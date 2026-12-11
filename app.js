@@ -656,7 +656,7 @@
       "Tax reserve: −" + money(r.tax, true),
       "Net to bank: " + money(r.net, true),
       "Fee load: " + pct(1 - r.kept, 1),
-      "hyunjun071004-art.github.io/clearrate — free, no sign-up"
+      "clearrate.netlify.app — free, no sign-up"
     ].join("\n");
   }
 
@@ -673,7 +673,7 @@
       "Hourly rate: " + money(plan.hourly, true) + "/hr",
       "Day rate: " + money(plan.dayRate, true),
       "Monthly revenue: " + money(plan.monthlyRevenue),
-      "hyunjun071004-art.github.io/clearrate — free, no sign-up"
+      "clearrate.netlify.app — free, no sign-up"
     ].join("\n");
   }
 

@@ -7,4 +7,4 @@ Allow: /
 # Build tooling is not part of the site
 Disallow: /tools/
 
-Sitemap: https://hyunjun071004-art.github.io/clearrate/sitemap.xml
+Sitemap: https://clearrate.netlify.app/sitemap.xml
