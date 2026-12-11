@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal vs Wise vs Payoneer: Cheapest Payouts in 2026</title>
+<meta name="description" content="Fixed fees, percentage fees and conversion spreads compared, with breakeven points and the batching maths that saves the most.">
+<link rel="canonical" href="https://hyunjun071004-art.github.io/clearrate/guides/payout-methods.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f5eff">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClearRate">
+<meta property="og:title" content="PayPal vs Wise vs Payoneer vs Bank: cheapest way to get paid">
+<meta property="og:description" content="Where each payout route wins, the breakeven points, and why batching beats switching.">
+<meta property="og:url" content="https://hyunjun071004-art.github.io/clearrate/guides/payout-methods.html">
+<meta property="og:image" content="https://hyunjun071004-art.github.io/clearrate/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5eff'/%3E%3Cpath d='M9 21.5 23 10.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11.5' r='2.6' fill='white'/%3E%3Ccircle cx='21' cy='20.5' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PayPal vs Wise vs Payoneer vs bank: the cheapest way to get paid",
+  "description": "How payout fees and conversion spreads compare for freelancers in 2026, with breakeven points.",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Organization", "name": "ClearRate", "url": "https://hyunjun071004-art.github.io/clearrate/" },
+  "publisher": { "@type": "Organization", "name": "ClearRate" },
+  "mainEntityOfPage": "https://hyunjun071004-art.github.io/clearrate/guides/payout-methods.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Wise cheaper than PayPal for freelancers?", "acceptedAnswer": { "@type": "Answer", "text": "Usually, for receiving and converting. Wise charges nothing to receive domestic payments and ACH transfers and converts from about 0.23% at the mid-market rate, while PayPal charges a percentage plus a fixed fee to receive commercial payments and adds 1.5% for international payers. The gap is largest on cross-border payments." } },
+    { "@type": "Question", "name": "Why does a fixed fee matter more on small invoices?", "acceptedAnswer": { "@type": "Answer", "text": "Because it does not scale. A $1 fee is 0.2% of a $500 transfer and 2.5% of a $40 one. Batching five small withdrawals into one larger one pays the fixed fee once instead of five times." } },
+    { "@type": "Question", "name": "Should I get paid in USD or my local currency?", "acceptedAnswer": { "@type": "Answer", "text": "Get paid in the currency the payer sends, then convert once, at a rate you can see. Accepting a platform's automatic conversion is often the most expensive step, because the spread is hidden inside the exchange rate rather than shown as a fee." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="ClearRate home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="8" r="2.4" fill="currentColor"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span>ClearRate<small>Pay &amp; rates</small></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../#calculator">Calculator</a></li>
+      <li><a href="../#fees">2026 fees</a></li>
+      <li><a href="./" aria-current="page">Guides</a></li>
+      <li><a href="../about.html">About</a></li>
+      <li><a href="../contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn--primary btn--sm" href="../#calculator">Open calculator</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <header class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="../">Home</a><span>/</span><a href="./">Guides</a><span>/</span>Payout methods
+      </nav>
+      <h1>PayPal vs Wise vs Payoneer vs bank: the cheapest way to get paid</h1>
+      <p class="lede">Payout is where the second and third cuts happen. The right route depends less on the brand than on two things you control: how much you move at once, and whether you convert.</p>
+      <div class="meta-row">
+        <span>Updated 11 December 2026</span>
+        <span>·</span>
+        <span>7 min read</span>
+        <span>·</span>
+        <span>Fees checked against provider pricing pages</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap article-layout">
+    <article class="prose">
+      <h2 id="layers">Three layers, not one</h2>
+      <p>Every freelance payment passes through up to three sets of hands, and each takes its own cut:</p>
+      <ol>
+        <li><strong>The platform</strong> — Fiverr 20%, Upwork 0–15%, Freelancer.com 10%.</li>
+        <li><strong>The payout provider</strong> — a fixed fee per withdrawal, a percentage, or nothing.</li>
+        <li><strong>Currency conversion</strong> — the spread between the mid-market rate and the rate you actually get.</li>
+      </ol>
+      <p>Most discussions stop at layer one, which is why freelancers are surprised by how little arrives. Layer three is the quietest and, on large sums, usually the biggest.</p>
+
+      <h2 id="routes">The routes, side by side</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Route</th><th scope="col">Cost to receive</th><th scope="col">Cost to withdraw</th><th scope="col">Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fiverr → PayPal</td><td>Fiverr $0</td><td>PayPal conversion spread</td><td>Small, frequent withdrawals</td></tr>
+          <tr><td>Fiverr → Payoneer bank transfer</td><td>Fiverr $1</td><td>Payoneer conversion 1.2–4%</td><td>Larger withdrawals</td></tr>
+          <tr><td>Upwork → Direct to Local Bank</td><td>Upwork $0.99</td><td>Bank's incoming fee, if any</td><td>Most non-US freelancers</td></tr>
+          <tr><td>Upwork → Direct to U.S. Bank</td><td>Free (US tax address) / $2.99 (non-US)</td><td>None for ACH</td><td>US-based freelancers</td></tr>
+          <tr><td>Direct client → Wise</td><td>Free for domestic and ACH; USD wire $6.11</td><td>Conversion from 0.23%</td><td>Invoicing clients yourself</td></tr>
+          <tr><td>Direct client → PayPal</td><td>3.49% + $0.49; +1.50% international</td><td>Conversion spread on withdrawal</td><td>Clients who insist on PayPal</td></tr>
+          <tr><td>Direct client → Payoneer</td><td>1% (min $1) in a non-local currency</td><td>1.2–4% to a bank</td><td>Clients paying from marketplaces</td></tr>
+        </tbody>
+      </table>
+      <p class="mini-note">Sources and dates are listed at the end. Ranges exist because fees depend on country, currency pair and account type — treat them as the shape of the cost, not a quote.</p>
+
+      <h2 id="breakeven">The breakeven you should actually calculate</h2>
+      <p>Fixed fees and percentage fees cross over at a particular amount. Below it the fixed fee is cheaper; above it the percentage is. Two examples with the numbers most Fiverr sellers face:</p>
+
+      <h3>Example 1: PayPal vs Payoneer bank transfer on Fiverr</h3>
+      <p>Assume PayPal's conversion costs about 4% and Payoneer's about 2%, and Payoneer charges a $1 withdrawal fee.</p>
+      <pre class="formula">PayPal:    4% × amount
+Payoneer:  $1 + 2% × amount
+Breakeven: 0.04A = 1 + 0.02A  →  A = $50</pre>
+      <p>Under $50, PayPal wins. Over $50, the $1 bank transfer wins, and the gap widens with every dollar. At $1,000 the difference is $20 — a whole extra gig's profit at the low end of the market.</p>
+
+      <h3>Example 2: wise vs PayPal for a direct client</h3>
+      <p>A direct client paying $2,000 by PayPal costs 3.49% + $0.49 = <strong>$70.29</strong> (and 1.5% more if they are in another market: $100.29). The same client paying by Wise costs $0 to receive and roughly 0.4% to convert: about <strong>$8</strong>. That is not a rounding difference; it is a decision about which invoice link you send.</p>
+
+      <div class="ad-slot" data-label="Advertisement" data-slot="guide-mid"></div>
+
+      <h2 id="batching">Batching beats switching</h2>
+      <p>Before hunting for a better provider, look at how often you withdraw. Fixed fees are charged per withdrawal, so the number of withdrawals is a lever you control today.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Withdrawal pattern</th><th scope="col">Fixed fees paid</th><th scope="col">On $500 of earnings</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Five × $100 (weekly)</td><td>5 × $1 = $5</td><td>1.0% of earnings</td></tr>
+          <tr><td>Two × $250</td><td>2 × $1 = $2</td><td>0.4% of earnings</td></tr>
+          <tr><td>One × $500 (monthly)</td><td>$1</td><td>0.2% of earnings</td></tr>
+        </tbody>
+      </table>
+      <p>The monthly pattern saves $4 a month, $48 a year, with no change of provider. Scale that to a freelancer earning $4,000 a month and withdrawing weekly, and batching is worth several hundred dollars a year — more than most people save by switching banks.</p>
+
+      <div class="callout callout--warn">
+        <p><strong>Balance the fee against the wait.</strong> Money held on a platform is money you cannot use and cannot invest. If holding an extra three weeks to save $4 creates a cash-flow problem, pay the fee. Batching is a tool, not a rule.</p>
+      </div>
+
+      <h2 id="conversion">The conversion trap</h2>
+      <p>Conversion is usually priced as a spread inside the exchange rate, not as a line item. That means it does not look like a fee, and it does not appear in most comparisons. Three habits keep it honest:</p>
+      <ul>
+        <li><strong>Receive in the currency the client pays.</strong> Letting the platform convert at checkout moves the decision to whoever earns the spread.</li>
+        <li><strong>Compare the amount that lands, not the fee charged.</strong> "No fee" with a 4% spread costs more than a $1 fee with a 2% spread on anything above $50.</li>
+        <li><strong>Convert once.</strong> Each hop between currencies is another spread. Paying USD into a USD account and converting to local currency when you need it is usually cheaper than converting at every stage.</li>
+      </ul>
+
+      <h2 id="timing">How long the money takes</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Platform</th><th scope="col">When it becomes withdrawable</th><th scope="col">Then</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fiverr</td><td>14 days after order completion (shorter for some programmes)</td><td>PayPal 24h; Payoneer 1–2 business days</td></tr>
+          <tr><td>Upwork</td><td>After the weekly billing cycle for hourly work; on milestone release for fixed price</td><td>Local bank up to 4 business days</td></tr>
+          <tr><td>Freelancer.com</td><td>At project fee settlement; first withdrawal delayed 15 days</td><td>Processed twice a week, $1 typical fee</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="choose">A decision rule that survives fee changes</h2>
+      <ol>
+        <li><strong>If the platform offers a fixed-fee local bank route under $2, use it</strong> and batch withdrawals monthly. This is the most common best answer for freelancers outside the US.</li>
+        <li><strong>If you invoice clients directly, send a Wise request or local bank details</strong> rather than PayPal, unless the client's own process makes PayPal the difference between being paid and not.</li>
+        <li><strong>Never judge a route by its headline fee.</strong> Run the amount you actually move through both the fee and the conversion, and compare what arrives.</li>
+      </ol>
+      <p><a class="btn btn--primary btn--sm" href="../#calculator">Compare eight routes on one invoice</a></p>
+
+      <h2 id="sources">Sources</h2>
+      <ul class="source-list">
+        <li>PayPal — <a href="https://www.paypal.com/us/business/paypal-business-fees" target="_blank" rel="noopener nofollow">Merchant fees</a> (3.49% + $0.49 domestic; +1.50% international), last updated 4 November 2026.</li>
+        <li>Wise — <a href="https://wise.com/us/pricing/" target="_blank" rel="noopener nofollow">Fees &amp; pricing</a> and <a href="https://wise.com/us/pricing/receive" target="_blank" rel="noopener nofollow">receiving fees</a> (free domestic receiving, USD wire $6.11, conversion from 0.23%).</li>
+        <li>Payoneer — <a href="https://www.payoneer.com/pricing/" target="_blank" rel="noopener nofollow">Pricing</a> (1% receiving in a non-local currency, 1.2–4% withdrawal with conversion), last updated 1 January 2026.</li>
+        <li>Fiverr — <a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener nofollow">Withdrawing your earnings</a> ($0 / $1 / $3, minimums, timing).</li>
+        <li>Upwork — <a href="https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork" target="_blank" rel="noopener nofollow">How to get paid on Upwork</a> and <a href="https://support.upwork.com/hc/en-us/articles/211060578-What-are-the-fees-limits-and-timing-of-Direct-to-Local-Bank-payments" target="_blank" rel="noopener nofollow">Direct to Local Bank</a>.</li>
+        <li>Freelancer.com — <a href="https://www.freelancer.com/feesandcharges" target="_blank" rel="noopener nofollow">Fees and charges</a> ($1 withdrawals, $50 minimum, 15-day first-withdrawal delay).</li>
+      </ul>
+      <p class="mini-note">Checked 11 December 2026. Conversion spreads vary by currency pair and change often — the percentages used above are illustrations, not quotes. Check the rate your provider offers on the day.</p>
+
+      <h2 id="faq">Quick answers</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Is Wise cheaper than PayPal for freelancers?</summary>
+          <div class="faq-body"><p>Usually, for receiving and converting. Wise charges nothing to receive domestic payments and ACH transfers and converts from about 0.23% at the mid-market rate. PayPal charges a percentage plus a fixed fee to receive commercial payments and adds 1.5% for international payers, so the gap is largest on cross-border payments.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why do fixed fees matter more on small invoices?</summary>
+          <div class="faq-body"><p>Because they do not scale. A $1 fee is 0.2% of a $500 transfer and 2.5% of a $40 one. Batching five small withdrawals into one pays the fee once instead of five times.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Should I get paid in USD or my local currency?</summary>
+          <div class="faq-body"><p>Get paid in the currency the payer sends, then convert once at a rate you can see. Automatic conversion inside a platform is often the most expensive step, because the spread is hidden in the exchange rate rather than shown as a fee.</p></div>
+        </details>
+      </div>
+
+      <div class="callout callout--mint">
+        <p><strong>Next:</strong> <a href="fiverr-fees.html">Fiverr's 20% in detail</a> · <a href="upwork-fees.html">Upwork's variable fee</a> · <a href="tax-reserve.html">How much tax to set aside</a></p>
+      </div>
+    </article>
+
+    <aside class="toc" aria-label="On this page">
+      <h4>On this page</h4>
+      <ul>
+        <li><a href="#layers">Three layers of cost</a></li>
+        <li><a href="#routes">Routes side by side</a></li>
+        <li><a href="#breakeven">Breakeven points</a></li>
+        <li><a href="#batching">Batching</a></li>
+        <li><a href="#conversion">The conversion trap</a></li>
+        <li><a href="#timing">How long it takes</a></li>
+        <li><a href="#choose">Decision rule</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+      <div class="toc-cta">
+        <p>Eight routes, one invoice, side by side.</p>
+        <a class="btn btn--primary btn--block btn--sm" href="../#calculator">Open the calculator</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="8" r="2.4" fill="currentColor"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg></span>
+          <span>ClearRate<small>Pay &amp; rates</small></span>
+        </a>
+        <p>A free calculator for freelancers who would rather know the number before the invoice than after the payout.</p>
+      </div>
+      <div>
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="../#calculator">Take-home calculator</a></li>
+          <li><a href="../#calculator">Rate calculator</a></li>
+          <li><a href="../#fees">2026 fee table</a></li>
+          <li><a href="../#how">Method &amp; formulas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="fiverr-fees.html">Fiverr fees</a></li>
+          <li><a href="upwork-fees.html">Upwork fees</a></li>
+          <li><a href="payout-methods.html">Payout methods</a></li>
+          <li><a href="freelance-hourly-rate.html">Setting your rate</a></li>
+          <li><a href="tax-reserve.html">Tax reserve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy.html">Privacy</a></li>
+          <li><a href="../terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ClearRate. Made for freelancers, not for their data.</span>
+      <span>Fees checked December 2026 · USD</span>
+    </div>
+    <p class="footer-disclaimer">ClearRate is an independent tool and is not affiliated with PayPal, Wise, Payoneer, Fiverr, Upwork or Freelancer.com. Figures are estimates based on published fees and are not financial or tax advice.</p>
+  </div>
+</footer>
+
+<script>
+  var t = document.querySelector(".nav-toggle"), l = document.getElementById("nav-links");
+  if (t) t.addEventListener("click", function () { var o = l.classList.toggle("is-open"); t.setAttribute("aria-expanded", o ? "true" : "false"); });
+</script>
+</body>
+</html>

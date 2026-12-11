@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Fee &amp; Rate Calculator (2026) | ClearRate</title>
+<meta name="description" content="See what Fiverr, Upwork and Freelancer.com leave you after fees, payout and tax — and the hourly rate you need. Free, no sign-up.">
+<link rel="canonical" href="https://hyunjun071004-art.github.io/clearrate/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1f5eff">
+<meta name="author" content="ClearRate">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClearRate">
+<meta property="og:title" content="Freelance Fee &amp; Rate Calculator (2026)">
+<meta property="og:description" content="See what actually lands in your bank after Fiverr, Upwork and Freelancer.com fees — then price your work so you keep what you need.">
+<meta property="og:url" content="https://hyunjun071004-art.github.io/clearrate/">
+<meta property="og:image" content="https://hyunjun071004-art.github.io/clearrate/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freelance Fee &amp; Rate Calculator (2026)">
+<meta name="twitter:description" content="Fees, payouts, tax reserve and the hourly rate you need — all in one page, free, no sign-up.">
+<meta name="twitter:image" content="https://hyunjun071004-art.github.io/clearrate/assets/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5eff'/%3E%3Cpath d='M9 21.5 23 10.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='11' cy='11.5' r='2.6' fill='white'/%3E%3Ccircle cx='21' cy='20.5' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/inter-latin.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://hyunjun071004-art.github.io/clearrate/#app",
+      "name": "ClearRate — Freelance Fee & Rate Calculator",
+      "url": "https://hyunjun071004-art.github.io/clearrate/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Calculates take-home pay after Fiverr, Upwork and Freelancer.com fees, payout fees and a tax reserve, and works out the hourly rate needed to reach a take-home income target.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Take-home pay after platform, payout, processing and conversion fees",
+        "Side-by-side comparison of 8 payout routes",
+        "Reverse calculation: invoice needed to keep a target amount",
+        "Hourly and day rate calculator from an annual take-home target"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://hyunjun071004-art.github.io/clearrate/#org",
+      "name": "ClearRate",
+      "url": "https://hyunjun071004-art.github.io/clearrate/",
+      "logo": "https://hyunjun071004-art.github.io/clearrate/assets/og.png",
+      "description": "An independent, free web tool that shows freelancers what they keep after platform fees."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://hyunjun071004-art.github.io/clearrate/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does Fiverr take from sellers in 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Fiverr keeps 20% of every order, including gig extras and tips. On a $500 order you earn $400 before the payout step. Withdrawing that $400 costs $0 by PayPal, $1 by bank transfer through Payoneer or $3 to a Payoneer account, so $399 is a realistic best case." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Upwork take from freelancers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Upwork charges a freelancer service fee between 0% and 15% per contract. The percentage is shown on the offer or proposal and is locked once the contract starts, so two clients can be charged different fees. Withdrawing through Direct to Local Bank costs $0.99 per transfer, Direct to U.S. Bank $2.99 for a non-US tax address, and a USD wire $50." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my take-home lower than the platform percentage suggests?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Because fees stack and are charged at different points: the platform takes a percentage of the order, the payout method takes a fixed or percentage fee on what is left, currency conversion is charged on the remainder, and a tax reserve is money you set aside rather than a fee. On small orders the fixed fees hurt most: $1 on a $40 order is 2.5% before PayPal or Payoneer conversion is added." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator include income tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It does not calculate tax. It only withholds the percentage you enter as a tax reserve, so you can see discretionary money. What you actually owe depends on your country, entity type and deductions — set the slider to your own estimate and confirm it with a tax professional." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I set a price so I keep a specific amount?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the reverse calculation. Enter the amount you want to keep and the tool solves for the invoice, dividing by (1 − fee) and adding back fixed fees. For example, with a 20% platform fee and a $1 payout fee, keeping $400 needs an invoice of about $501.25." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which payout method is cheapest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the size and number of withdrawals. Fixed fees reward fewer, larger withdrawals: one $500 withdrawal paying $1 beats five $100 withdrawals paying $5. PayPal payouts from Fiverr are free but conversion can cost more than a fixed $1 bank fee, so compare the conversion rate on the amount you actually move." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data sent anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator runs entirely in your browser. Numbers are not submitted to a server, and the only thing stored is your last inputs in your own browser's local storage so the page remembers them. There are no accounts and no tracking of what you type." }
+        },
+        {
+          "@type": "Question",
+          "name": "How current are the fee figures?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Rates were checked against each provider's own fee and help pages in December 2026 and every figure is listed with its source on this page. Platforms change fees without much notice and fees vary by country and account type, so treat the defaults as a well-sourced starting point and edit them to match your own account." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="ClearRate home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="8" r="2.4" fill="currentColor"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span>ClearRate<small>Pay &amp; rates</small></span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#calculator" aria-current="page">Calculator</a></li>
+      <li><a href="#fees">2026 fees</a></li>
+      <li><a href="guides/">Guides</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a class="btn btn--primary btn--sm" href="#calculator">Open calculator</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Freelance pay calculator</span>
+          <h1>You quoted $500.<br>What actually <em>reaches your bank?</em></h1>
+          <p class="hero-lede">Platform fees, payout fees, conversion and the tax you should set aside — added up in one place, so you can price the next job with the real number in front of you.</p>
+          <ul class="chips">
+            <li class="chip"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rates checked Dec 2026</li>
+            <li class="chip"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No sign-up, no email</li>
+            <li class="chip"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stays in your browser</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#calculator">Calculate my take-home</a>
+            <a class="btn btn--ghost" href="#how">How the math works</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Example: a $500 Fiverr order">
+          <div class="hero-card__label"><span>Example · $500 Fiverr order</span><span class="pill pill--info">2026 rates</span></div>
+          <div class="hero-card__row"><span>Order value</span><span>$500.00</span></div>
+          <div class="hero-card__row hero-card__row--neg"><span>Fiverr seller fee (20%)</span><span>−$100.00</span></div>
+          <div class="hero-card__row hero-card__row--neg"><span>Bank transfer via Payoneer</span><span>−$1.00</span></div>
+          <div class="hero-card__row hero-card__row--neg"><span>Tax reserve (25% of $399)</span><span>−$99.75</span></div>
+          <div class="hero-card__total"><span>Yours</span><b>$299.25</b></div>
+          <p class="mini-note" style="margin-top:12px">Change any number in the calculator below and every figure updates.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CALCULATOR ============================ -->
+  <section class="app" id="calculator">
+    <div class="wrap">
+      <div class="app-shell">
+
+        <div class="app-controls">
+          <div class="tabs" role="tablist" aria-label="Calculator mode">
+            <button class="tab" role="tab" id="tab-pay" data-mode="pay" aria-selected="true" aria-controls="panel-pay" type="button">What will I get paid?</button>
+            <button class="tab" role="tab" id="tab-rate" data-mode="rate" aria-selected="false" aria-controls="panel-rate" tabindex="-1" type="button">What should I charge?</button>
+          </div>
+
+          <!-- ---------- PAYOUT PANEL ---------- -->
+          <div class="panel" id="panel-pay" role="tabpanel" aria-labelledby="tab-pay">
+            <div class="field">
+              <label for="gross">Invoice or order amount <span class="opt">USD</span></label>
+              <div class="input-wrap">
+                <span class="prefix">$</span>
+                <input id="gross" name="gross" type="number" inputmode="decimal" min="0" step="1" value="500" autocomplete="off">
+              </div>
+              <p class="field-hint">
+                <button class="btn btn--link btn--sm" type="button" data-quick="100">$100</button> ·
+                <button class="btn btn--link btn--sm" type="button" data-quick="500">$500</button> ·
+                <button class="btn btn--link btn--sm" type="button" data-quick="1000">$1,000</button> ·
+                <button class="btn btn--link btn--sm" type="button" data-quick="5000">$5,000</button>
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="platform">Where you got paid</label>
+              <select id="platform" name="platform">
+                <option value="fiverr">Fiverr — 20% seller fee</option>
+                <option value="upwork">Upwork — 0–15% per contract</option>
+                <option value="freelancer">Freelancer.com — 10% ($5 min)</option>
+                <option value="direct">Direct client (invoice, no marketplace)</option>
+                <option value="custom">Custom platform</option>
+              </select>
+            </div>
+
+            <div class="field" data-when="upwork" hidden>
+              <label for="upworkFee">Your Upwork service fee <span class="opt">% of contract</span></label>
+              <div class="input-wrap">
+                <input id="upworkFee" name="upworkFee" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="10" autocomplete="off">
+                <span class="suffix">%</span>
+              </div>
+              <p class="field-hint">Printed on the offer you accepted — it is locked for that contract.</p>
+            </div>
+
+            <div class="field" data-when="custom" hidden>
+              <label for="customFee">Platform fee <span class="opt">%</span></label>
+              <div class="field-row">
+                <div class="input-wrap">
+                  <input id="customFee" name="customFee" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10" autocomplete="off">
+                  <span class="suffix">%</span>
+                </div>
+                <div class="input-wrap">
+                  <span class="prefix">$</span>
+                  <input id="customMin" name="customMin" type="number" inputmode="decimal" min="0" step="1" value="0" autocomplete="off" aria-label="Minimum platform fee in dollars">
+                </div>
+              </div>
+              <p class="field-hint">Right box = minimum fee in dollars (0 if none).</p>
+            </div>
+
+            <div class="field">
+              <label for="route">How the money comes out</label>
+              <select id="route" name="route"></select>
+              <p class="field-hint" id="routeNote">Payout fee is charged once per withdrawal.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="tax">Tax reserve <span class="opt">%</span></label>
+                <div class="input-wrap">
+                  <input id="tax" name="tax" type="number" inputmode="decimal" min="0" max="100" step="1" value="25" autocomplete="off">
+                  <span class="suffix">%</span>
+                </div>
+                <p class="field-hint">Money set aside, not a fee. 20–30% is a common starting point.</p>
+              </div>
+              <div class="field">
+                <label for="fx">Conversion <span class="opt">%</span></label>
+                <div class="input-wrap">
+                  <input id="fx" name="fx" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0" autocomplete="off">
+                  <span class="suffix">%</span>
+                </div>
+                <p class="field-hint">Only if you convert to your local currency.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="other">Other costs on this job <span class="opt">optional</span></label>
+              <div class="input-wrap">
+                <span class="prefix">$</span>
+                <input id="other" name="other" type="number" inputmode="decimal" min="0" step="1" value="0" autocomplete="off">
+              </div>
+              <p class="field-hint">Connects, boosts, software bought for this client.</p>
+            </div>
+
+            <div class="field">
+              <label for="target">I want to keep <span class="opt">reverse calculation</span></label>
+              <div class="input-wrap">
+                <span class="prefix">$</span>
+                <input id="target" name="target" type="number" inputmode="decimal" min="0" step="10" value="1000" autocomplete="off">
+              </div>
+              <p class="field-hint">Enter the amount you need in hand and the invoice that produces it appears on the right.</p>
+            </div>
+
+            <div class="panel-note">
+              <strong>What this calculation assumes</strong>
+              <ul>
+                <li>One withdrawal for this invoice, and no conversion unless you enter a percentage.</li>
+                <li>Fees are the published 2026 rates, <a href="#fees">listed with their sources</a>. Your country or account type can change them.</li>
+                <li>Nothing you type leaves your browser — no account, no server.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- ---------- RATE PANEL ---------- -->
+          <div class="panel" id="panel-rate" role="tabpanel" aria-labelledby="tab-rate" hidden>
+            <div class="field">
+              <label for="takeHome">Take-home pay I want <span class="opt">per year, after tax</span></label>
+              <div class="input-wrap">
+                <span class="prefix">$</span>
+                <input id="takeHome" name="takeHome" type="number" inputmode="decimal" min="0" step="1000" value="60000" autocomplete="off">
+              </div>
+              <p class="field-hint">What you want to actually spend, not what you want to bill.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="expenses">Business costs <span class="opt">per year</span></label>
+                <div class="input-wrap">
+                  <span class="prefix">$</span>
+                  <input id="expenses" name="expenses" type="number" inputmode="decimal" min="0" step="500" value="6000" autocomplete="off">
+                </div>
+              </div>
+              <div class="field">
+                <label for="rateTax">Tax rate <span class="opt">%</span></label>
+                <div class="input-wrap">
+                  <input id="rateTax" name="rateTax" type="number" inputmode="decimal" min="0" max="99" step="1" value="25" autocomplete="off">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-hint" style="margin-top:-8px">Software, hardware, insurance, accounting, coworking — not your rent.</p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="hours">Hours you work <span class="opt">per week</span></label>
+                <div class="input-wrap">
+                  <input id="hours" name="hours" type="number" inputmode="decimal" min="0" max="100" step="1" value="35" autocomplete="off">
+                  <span class="suffix">h</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="weeksOff">Weeks off <span class="opt">per year</span></label>
+                <div class="input-wrap">
+                  <input id="weeksOff" name="weeksOff" type="number" inputmode="decimal" min="0" max="51" step="1" value="4" autocomplete="off">
+                  <span class="suffix">wk</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="billable">Share of hours you can bill <span class="opt">%</span></label>
+              <div class="input-wrap">
+                <input id="billable" name="billable" type="number" inputmode="decimal" min="1" max="100" step="1" value="65" autocomplete="off">
+                <span class="suffix">%</span>
+              </div>
+              <p class="field-hint">The rest goes to admin, proposals, marketing and learning. Most freelancers bill 50–70% of their working hours.</p>
+            </div>
+
+            <div class="field">
+              <label for="feeLoad">Platform &amp; payment fees <span class="opt">% of revenue</span></label>
+              <div class="input-wrap">
+                <input id="feeLoad" name="feeLoad" type="number" inputmode="decimal" min="0" max="99" step="1" value="0" autocomplete="off">
+                <span class="suffix">%</span>
+              </div>
+              <p class="field-hint">If you sell through Fiverr, 20% is taken from everything you invoice — put 20 here, or a blended figure if you mix channels.</p>
+            </div>
+
+            <div class="callout callout--mint" style="margin-bottom:0">
+              <p><strong>Rule of thumb:</strong> every hour you cannot bill raises the rate you must charge. Going from 80% billable to 60% costs a third more per hour for the same income.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- RESULTS ---------- -->
+        <div class="app-results" aria-live="polite">
+          <div id="results-pay">
+            <div class="result-hero">
+              <div class="result-hero__label">
+                <span>Lands in your bank</span>
+                <span class="pill pill--good" id="netKept">—</span>
+              </div>
+              <div class="result-hero__value" id="netValue">$0.00</div>
+              <p class="result-hero__sub" id="netSub">—</p>
+            </div>
+
+            <div class="breakdown" id="breakdown" style="margin-top:16px"></div>
+            <p class="mini-note" id="withdrawNote" hidden style="margin-top:10px"></p>
+
+            <div class="callout" style="margin:18px 0 0">
+              <p id="invoiceNeeded">—</p>
+            </div>
+
+            <div class="table-card" style="margin-top:18px">
+              <div class="table-head">
+                <h3>Compare every payout route</h3>
+                <span id="compareCaption">—</span>
+              </div>
+              <div class="table-scroll">
+                <table class="compare-table">
+                  <thead>
+                    <tr><th scope="col">Route</th><th scope="col" class="num">Fees</th><th scope="col" class="num">You keep</th><th scope="col" class="num">Kept</th></tr>
+                  </thead>
+                  <tbody id="compareBody"></tbody>
+                </table>
+              </div>
+            </div>
+            <p class="mini-note" id="compareNote" style="margin-top:10px">Fees include the platform cut and the payout or processing charge. Tax reserve and other job costs are the same whichever route you pick, so they are left out here.</p>
+          </div>
+
+          <div id="results-rate" hidden>
+            <div class="result-hero">
+              <div class="result-hero__label">
+                <span>Charge at least</span>
+                <span class="pill pill--info" id="rateHours">—</span>
+              </div>
+              <div class="result-hero__value" id="rateValue">$0.00/hr</div>
+              <p class="result-hero__sub" id="rateSub">—</p>
+            </div>
+
+            <div class="breakdown" style="margin-top:16px">
+              <div class="breakdown__row"><span class="k">Revenue you must invoice</span><span class="v" id="revenueNeeded">—</span></div>
+              <div class="breakdown__row"><span class="k">Day rate (8 billable hours)</span><span class="v" id="dayRate">—</span></div>
+              <div class="breakdown__row"><span class="k">Average month</span><span class="v" id="monthRevenue">—</span></div>
+              <div class="breakdown__row"><span class="k">Effective rate on all hours worked</span><span class="v" id="allHours">—</span></div>
+              <div class="breakdown__row"><span class="k">Billable hours per year</span><span class="v" id="billableHours">—</span></div>
+            </div>
+
+            <div style="margin-top:18px">
+              <p class="field-label" style="margin-bottom:8px">Where each dollar of revenue goes</p>
+              <div class="split-bar" id="splitBar"></div>
+              <ul class="split-legend" id="splitLegend"></ul>
+            </div>
+
+            <div class="field" style="margin-top:20px">
+              <label for="checkRate">Check a rate you already charge <span class="opt">optional</span></label>
+              <div class="input-wrap">
+                <span class="prefix">$</span>
+                <input id="checkRate" name="checkRate" type="number" inputmode="decimal" min="0" step="1" value="" autocomplete="off" placeholder="75">
+                <span class="suffix">/hr</span>
+              </div>
+              <p class="field-hint" id="checkResult">Enter a rate to see the take-home it produces.</p>
+            </div>
+
+            <div class="table-card" style="margin-top:6px">
+              <div class="table-head">
+                <h3>If your billable share is…</h3>
+                <span>Same income, different rate</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Assumption</th><th scope="col" class="num">Rate needed</th><th scope="col" class="num">Billable hours</th></tr>
+                  </thead>
+                  <tbody id="sensBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="copyBtn">Copy summary</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="printBtn">Print / save PDF</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ad slot: replace the placeholder with your AdSense unit after approval -->
+  <div class="wrap">
+    <div class="ad-slot" data-label="Advertisement" data-slot="home-top">
+      <!--
+        After AdSense approval, paste the ad unit here and set data-filled="true":
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+             data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+  </div>
+
+  <!-- ============================ HOW IT WORKS ============================ -->
+  <section class="section section--soft" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Method</span>
+        <h2>Three things most fee calculators get wrong</h2>
+        <p>Fees are not one percentage. They are charged at different points, on different amounts, and fixed fees behave nothing like percentages. ClearRate keeps the order of operations visible so you can check the number against your own statement.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="7" y="12" width="3" height="7" rx="1" fill="currentColor"/><rect x="12" y="8" width="3" height="11" rx="1" fill="currentColor" opacity=".55"/><rect x="17" y="4" width="3" height="15" rx="1" fill="currentColor" opacity=".3"/></svg></div>
+          <h3>Fees stack in a fixed order</h3>
+          <p>The platform percentage comes off the invoice first. Payout and processing fees come off what is left, and conversion is charged on the remainder — not on the original amount. Small differences in order change the answer by dollars, not cents.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h11m0 0-4-4m4 4-4 4M19 5v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Fixed fees punish small jobs</h3>
+          <p>A $1 withdrawal is 0.2% of a $500 job but 2.5% of a $40 one. The comparison table shows the same invoice through eight routes so you can see when batching withdrawals is worth the wait — and when it is not.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Reverse the math when pricing</h3>
+          <p>Quoting from a take-home target means solving for the invoice instead of guessing. Divide by (1 − fee) and add fixed fees back. The calculator does it for every route, so "I need $400 from this job" becomes a price you can send.</p>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <div>
+          <h3 style="margin-bottom:14px">The payout formula, exactly as used</h3>
+          <pre class="formula"><span class="c"># per invoice</span>
+platform   = max(gross × platform%, platform minimum)
+after_plat = gross − platform
+processing = after_plat × processor% + fixed
+payout     = fixed withdrawal fee
+before_fx  = after_plat − processing − payout
+converted  = before_fx × (1 − conversion%)
+tax        = (converted − other costs) × tax reserve%
+<span class="c"># what you keep</span>
+net        = converted − other costs − tax</pre>
+        </div>
+        <div>
+          <h3 style="margin-bottom:14px">The rate formula</h3>
+          <pre class="formula"><span class="c"># what you must invoice this year</span>
+pre_tax_profit = take_home ÷ (1 − tax%)
+revenue        = (pre_tax_profit + expenses) ÷ (1 − fees%)
+<span class="c"># what to charge</span>
+billable_hours = hours/week × (52 − weeks off) × billable share
+hourly_rate    = revenue ÷ billable_hours
+day_rate       = hourly_rate × 8</pre>
+          <p class="mini-note" style="margin-top:12px">Both formulas run in your browser on every keystroke. Nothing is submitted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEE TABLE ============================ -->
+  <section class="section" id="fees">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Fee cheat sheet · checked December 2026</span>
+        <h2>What each platform and payout method takes</h2>
+        <p>Every figure below comes from the provider's own fee or help page, linked underneath. Fees vary by country, account type and contract, so edit the calculator to match your account rather than trusting any table — ours included.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head">
+          <h3>Marketplace fees on your earnings</h3>
+          <span>Source-checked December 2026</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">Platform</th><th scope="col">Fee on your earnings</th><th scope="col">Payout options</th><th scope="col">Minimum withdrawal</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label">Fiverr</td>
+                <td>20% of every order, including extras and tips</td>
+                <td>PayPal $0 · Bank transfer via Payoneer $1 · Payoneer account $3</td>
+                <td>$1 / $20 / $10</td>
+              </tr>
+              <tr>
+                <td class="row-label">Upwork</td>
+                <td>0%–15% per contract, fixed once it starts</td>
+                <td>Local bank $0.99 · U.S. bank $2.99 (non-US tax address) · USD wire $50 · Instant Pay $2</td>
+                <td>$5+</td>
+              </tr>
+              <tr>
+                <td class="row-label">Freelancer.com</td>
+                <td>10%, minimum $5 on fixed-price projects</td>
+                <td>PayPal / Skrill / Express $1 · International wire $25</td>
+                <td>$50 ($500 wire)</td>
+              </tr>
+              <tr>
+                <td class="row-label">PayPal (direct client)</td>
+                <td>3.49% + $0.49 (US rate); +1.50% for international payers</td>
+                <td>Withdraw to bank, currency conversion applies</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="row-label">Wise</td>
+                <td>Free to receive domestic payments and ACH; USD wire $6.11</td>
+                <td>Conversion from 0.23%, mid-market rate</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="row-label">Payoneer</td>
+                <td>1% to receive in a non-local currency (min $1); up to 3.99% + $0.49 by card</td>
+                <td>Withdraw to bank 1.2%–4% with conversion</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <div class="callout callout--warn" style="margin:0">
+          <p><strong>Not sure of your Upwork fee?</strong> It is printed on the offer or proposal you accepted. Two contracts with the same client can carry different fees, so check the contract rather than using 10% by habit.</p>
+        </div>
+        <div class="callout callout--mint" style="margin:0">
+          <p><strong>Biggest single lever:</strong> batch withdrawals. Five $100 Fiverr withdrawals via bank transfer cost $5 in fees; one $500 withdrawal costs $1. Waiting a month is often worth more than switching payout providers.</p>
+        </div>
+      </div>
+
+      <h3 style="margin:34px 0 12px">Sources</h3>
+      <ul class="source-list">
+        <li>Upwork — <a href="https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee" target="_blank" rel="noopener nofollow">Freelancer Service Fee (0–15%, locked per contract)</a> and <a href="https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork" target="_blank" rel="noopener nofollow">withdrawal methods and fees</a>.</li>
+        <li>Fiverr — <a href="https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods" target="_blank" rel="noopener nofollow">withdrawing earnings and payout methods</a> (20% seller share, $0/$1/$3 withdrawal fees).</li>
+        <li>Freelancer.com — <a href="https://www.freelancer.com/feesandcharges" target="_blank" rel="noopener nofollow">fees and charges</a> (10%, $5 minimum, $1 withdrawals).</li>
+        <li>PayPal — <a href="https://www.paypal.com/us/business/paypal-business-fees" target="_blank" rel="noopener nofollow">merchant fees</a> (3.49% + $0.49 domestic, +1.50% international), last updated November 4, 2026.</li>
+        <li>Wise — <a href="https://wise.com/us/pricing/" target="_blank" rel="noopener nofollow">fees and pricing</a> (free domestic receiving, 0.23%+ conversion).</li>
+        <li>Payoneer — <a href="https://www.payoneer.com/pricing/" target="_blank" rel="noopener nofollow">pricing</a> (1% receiving in non-local currency, 1.2%–4% withdrawal).</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-label="Advertisement" data-slot="home-mid"></div>
+  </div>
+
+  <!-- ============================ GUIDES ============================ -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Guides</span>
+        <h2>Read the fine print once, price better forever</h2>
+        <p>Short, source-linked explainers for the four things that decide your real income: platform fees, payout routes, your hourly rate, and the tax you should not spend.</p>
+      </div>
+      <div class="link-cards">
+        <a class="link-card" href="guides/fiverr-fees.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7"/><path d="M13 4v6h6" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span><strong>Fiverr fees in 2026, line by line</strong><span>The 20% cut, the 14-day clearing period, early payout, and what a $100 gig really pays.</span></span>
+        </a>
+        <a class="link-card" href="guides/upwork-fees.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7"/><path d="M13 4v6h6" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span><strong>Upwork's variable 0–15% fee</strong><span>Why two contracts pay differently, and how to read the number before you accept.</span></span>
+        </a>
+        <a class="link-card" href="guides/payout-methods.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8Z" stroke="currentColor" stroke-width="1.7"/><path d="M4 8V6a1 1 0 0 1 1-1h11l2 3" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="13.5" r="1.6" fill="currentColor"/></svg>
+          <span><strong>PayPal vs Wise vs Payoneer vs bank</strong><span>Fixed fees vs percentages, conversion spreads, and when each route wins.</span></span>
+        </a>
+        <a class="link-card" href="guides/freelance-hourly-rate.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v4.5l3 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span><strong>How to set your hourly rate</strong><span>Start from take-home pay, not from what competitors charge — with a worked example.</span></span>
+        </a>
+        <a class="link-card" href="guides/tax-reserve.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7l-8-4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><strong>How much tax should you set aside?</strong><span>Why "net" is not spendable, and how to pick a reserve percentage you can live with.</span></span>
+        </a>
+        <a class="link-card" href="guides/">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h6v13H4zM14 6h6v13h-6z" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span><strong>All guides</strong><span>Every explainer on ClearRate in one place, with dates and sources.</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section section--soft" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How much does Fiverr take in 2026?</summary>
+          <div class="faq-body"><p>Fiverr keeps 20% of every order, including gig extras and tips, so a $500 order earns you $400 before the payout step. Withdrawing that $400 costs $0 by PayPal, $1 by bank transfer through Payoneer or $3 to a Payoneer account. On top, Fiverr holds new sellers' earnings for a 14-day clearing period unless you qualify for early payout, which costs 1%.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How much does Upwork take from freelancers?</summary>
+          <div class="faq-body"><p>Between 0% and 15% per contract. The exact figure appears on the offer or proposal and is locked once the contract begins — it does not change mid-contract, and Upwork does not publish a single standard rate. Enterprise clients typically carry 10%, and Direct Contracts (clients you bring yourself) are reduced or free of the service fee.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Why is my take-home lower than the platform fee suggests?</summary>
+          <div class="faq-body"><p>Because the platform fee is only the first cut. Payout fees, payment processing, currency conversion and a tax reserve all come off what remains, and fixed fees hit small invoices hardest. A 20% platform fee plus a $1 payout plus 2% conversion is closer to a 22% loss on a $200 job — and about 25% on a $40 one.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the calculator work out my income tax?</summary>
+          <div class="faq-body"><p>No, and it should not pretend to. It withholds the percentage you choose as a tax reserve so the number in front of you is spending money, which is the number that matters when you are pricing. Your actual liability depends on where you live, your business structure and your deductions — set the reserve to your own working estimate and confirm it with a tax professional.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I price a job so I keep a specific amount?</summary>
+          <div class="faq-body"><p>Use the reverse calculation on this page: type the amount you need in hand and it solves for the invoice through the route you selected. The arithmetic is <em>invoice = (target + fixed fees) ÷ (1 − percentage fees)</em>. With a 20% Fiverr fee and a $1 payout, keeping $400 takes an invoice of about $501.25.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Which payout method is cheapest?</summary>
+          <div class="faq-body"><p>Whichever charges the least on the amount you are actually moving. Fixed fees reward batching: one $500 withdrawal at $1 is five times cheaper than five $100 withdrawals. Percentage-based conversion is the hidden cost — PayPal's spread can cost more than a $1 bank fee on a large sum, while Wise converts from about 0.23% at the mid-market rate.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Do you store or sell my numbers?</summary>
+          <div class="faq-body"><p>No. There is no account, no server-side calculation and no analytics on what you type. Your last inputs are saved in your own browser's local storage so the page remembers them; clearing site data removes them. See the <a href="privacy.html">privacy policy</a> for the full detail, including advertising cookies once ads are live.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>How current are the fee figures, and what if they change?</summary>
+          <div class="faq-body"><p>Every default was checked against the provider's own page in December 2026, and each is linked under the fee table. Platforms change fees with little warning, and fees differ by country and account type, so the defaults are a well-sourced starting point rather than a promise. Every rate in the calculator can be overridden.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Does this cover Etsy, eBay or Amazon sellers?</summary>
+          <div class="faq-body"><p>Not yet. ClearRate is built for service freelancers — Fiverr, Upwork, Freelancer.com and direct invoices. Marketplace sellers have a different cost structure (listing fees, transaction fees, shipping, offsite ads), so forcing them into this calculator would produce misleading numbers.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="section section--tight">
+    <div class="wrap text-center">
+      <h2>Price the next job with the real number</h2>
+      <p style="color:var(--muted);max-width:52ch;margin:0 auto 22px">Two hundred seconds of arithmetic now beats finding out on payday. Free, no account, nothing leaves your browser.</p>
+      <a class="btn btn--primary" href="#calculator">Open the calculator</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="8" r="2.4" fill="currentColor"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+          </span>
+          <span>ClearRate<small>Pay &amp; rates</small></span>
+        </a>
+        <p>A free calculator for freelancers who would rather know the number before the invoice than after the payout.</p>
+      </div>
+      <div>
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="#calculator">Take-home calculator</a></li>
+          <li><a href="#calculator">Rate calculator</a></li>
+          <li><a href="#fees">2026 fee table</a></li>
+          <li><a href="#how">Method &amp; formulas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Guides</h4>
+        <ul>
+          <li><a href="guides/fiverr-fees.html">Fiverr fees</a></li>
+          <li><a href="guides/upwork-fees.html">Upwork fees</a></li>
+          <li><a href="guides/payout-methods.html">Payout methods</a></li>
+          <li><a href="guides/freelance-hourly-rate.html">Setting your rate</a></li>
+          <li><a href="guides/tax-reserve.html">Tax reserve</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> ClearRate. Made for freelancers, not for their data.</span>
+      <span>Fees checked December 2026 · USD</span>
+    </div>
+    <p class="footer-disclaimer">ClearRate is an independent tool and is not affiliated with Fiverr, Upwork, Freelancer.com, PayPal, Wise or Payoneer. Figures are estimates based on published fees and are not financial, tax or legal advice. Always confirm fees in your own account.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

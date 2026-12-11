@@ -1,0 +1,10 @@
+# ClearRate — robots.txt
+# Free to crawl, including by Google's advertising crawler (needed for AdSense).
+
+User-agent: *
+Allow: /
+
+# Build tooling is not part of the site
+Disallow: /tools/
+
+Sitemap: https://hyunjun071004-art.github.io/clearrate/sitemap.xml
